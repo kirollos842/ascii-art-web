@@ -1,0 +1,22 @@
+<!doctype html> 
+<html>
+    <head>
+        <title>Ascii-Art</title>
+    </head>
+    <body>
+    <h1>Welcome to ASCII-Art Web</h1>
+    <p>Enter your text below and choose a banner to generate your Ascii-Art</p>
+    <form method ="post"
+    action = "/ascii-art">
+    <textarea placeholder = "Enter your text..." name ="text"></textarea>
+    <select name="banner">
+        <option>standard</option>
+        <option>shadow</option>
+        <option>thinkertoy</option>
+    </select>
+    <button type="submit">
+    Generate ASCII Art</button>
+    </form>
+   {{if .}}<pre>{{.}}</pre>{{end}}
+    </body>
+</html>

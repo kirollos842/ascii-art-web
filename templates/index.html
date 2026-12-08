@@ -10,24 +10,52 @@
     <p>Enter your text below and choose a banner to generate your Ascii-Art</p>
 
     <form method="POST" action="/ascii-art">
+        <!-- Submits the form using POST and /ascii-art, leading to ShowHandler through Mux. -->
+
         <textarea name="text" placeholder="Enter your text..." rows="4" cols="50"></textarea>
         <br><br>
 
         <label for="banner">Choose a banner:</label>
+        <!-- Displays the dropdown's label and connects it to ID. -->
+
         <select name="banner" id="banner">
+            <!-- Creates the dropdown menu. The name is used by r.FormValue("banner"). The ID connects it to the label. -->
+
             {{range .Banners}}
+            {{/* Loops through the available banner options stored in PageData.Banners. */}}
+
             <option value="{{.Name}}">{{.Name}}</option>
+            <!-- Determines which banner name is sent to the server when the form is submitted. -->
+            <!-- Displays the banner name from the BannerOption struct to the user. -->
+
             {{else}}
+            {{/* Executes if the Banners slice is empty. */}}
+
             <option value="" disabled selected>No banners available</option>
+            <!-- Fallback option if no banner files were successfully loaded. -->
+
             {{end}}
+            {{/* Closes the range block (loop). */}}
+
         </select>
+        <!-- Closes the dropdown menu. -->
+
         <br><br>
+        <!-- Adds two line breaks for spacing. -->
 
         <button type="submit" {{if not .Banners}}disabled{{end}}>Generate ASCII Art</button>
+        <!-- Disables the Generate button if no banners are available. -->
+
     </form>
 
     {{if .Result}}
+    {{/* Checks whether PageData.Result is nonempty. It is empty in HomeHandler and filled with the rendering result in ShowHandler. */}}
+
     <pre>{{.Result}}</pre>
+    <!-- Displays the generated ASCII art while preserving spaces and line breaks. -->
+
     {{end}}
+    {{/* Closes the Result condition. */}}
+
 </body>
 </html>
